@@ -92,12 +92,12 @@ export const eliteOne = {
 } as const;
 
 /**
- * The Arenzo app itself. Google Play published 2.0.0 on 19 Nov 2026; the App
- * Store version is with Apple for review. Turn `ios` on the day Apple releases it.
+ * The Arenzo app itself. Google Play published 2.0.0 on 19 Nov 2026. Apple
+ * approved 2.0.0 on 15 Dec 2026 and it was released on the App Store the same day.
  */
 export const arenzoApp = {
   android: true,
-  ios: false,
+  ios: true,
   appStore: 'https://apps.apple.com/au/app/id6833270300',
   googlePlay: 'https://play.google.com/store/apps/details?id=com.watzaura.arenzo',
 } as const;
