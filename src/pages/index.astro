@@ -13,7 +13,7 @@ import CtaBand from '@/components/CtaBand.astro';
 import Wordmark from '@/components/Wordmark.astro';
 import PullQuote from '@/components/PullQuote.astro';
 import EliteOneLaunch from '@/components/EliteOneLaunch.astro';
-import { site, nav, arenzoApp } from '@/lib/site';
+import { site, nav } from '@/lib/site';
 
 const { data } = (await getEntry('pages', 'company'))!;
 const s = data.sections;
@@ -23,13 +23,34 @@ const s = data.sections;
   <Hero eyebrow={data.eyebrow} heading={data.heading} lede={data.lede} ctas={data.ctas} size="t-1" />
   <EliteOneLaunch variant="strip" />
 
+  <Section id="families">
+    <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
+      <div class="lg:col-span-7">
+        <SectionHead eyebrow={s.families.eyebrow} heading={s.families.heading} body={s.families.body}>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="https://arenzo.app/get" class="btn btn-primary btn-lg">Get the app</a>
+            <a href="https://arenzo.app/families" class="btn btn-secondary btn-lg">How it works at home</a>
+          </div>
+        </SectionHead>
+      </div>
+      <ul class="grid gap-3 lg:col-span-5">
+        {s.families.items!.map((it) => (
+          <li class="rounded-lg border border-line bg-surface/60 px-5 py-4">
+            <span class="block font-medium text-ink">{it.title}</span>
+            <span class="block text-[0.9375rem] text-muted">{it.body}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </Section>
+
   <Section tone="surface">
     <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
       <div class="lg:col-span-7">
-        <p class="eyebrow mb-5">Our product</p>
+        <p class="eyebrow mb-5">{s.academies.eyebrow}</p>
         <div><Wordmark which="arenzo" size="lg" /></div>
         <p class="lede mt-6 max-w-xl">
-          {site.product.description} It runs our own academy's three centres in Australia and India, and any academy, gym or coach can now start a 30-day free trial.{arenzoApp.android && arenzoApp.ios ? ' The Arenzo app is on the App Store and Google Play.' : arenzoApp.android ? ' The Arenzo app is on Google Play, with the iPhone version in review with Apple.' : ''}
+          Arenzo is an operating system for performance-focused sports academies: bookings, memberships, payments and every athlete’s development, held as one record. {s.academies.body}
         </p>
         <div class="mt-8 flex flex-wrap gap-3">
           <a href="https://arenzo.app" class="btn btn-primary btn-lg">Visit arenzo.app</a>
