@@ -22,7 +22,7 @@ export const site = {
     name: 'Arenzo',
     tagline: 'Run your academy. Develop every athlete.',
     description:
-      'Arenzo is an operating system for performance-focused sports academies: bookings, memberships, payments and every athlete’s development, held as one record.',
+      'Arenzo helps parents and players train at home, with or without an academy, and runs performance-focused sports academies: bookings, memberships, payments and every athlete’s development, held as one record.',
   },
   /** Default social image, 1200×630, generated at build from public/. */
   ogImage: '/og/default.png',
@@ -42,6 +42,7 @@ export const nav = {
     { href: 'https://arenzo.app/product/mobile', label: 'Mobile', blurb: 'Parent, athlete and coach apps' },
   ],
   primary: [
+    { href: 'https://arenzo.app/families', label: 'Train at home' },
     { href: 'https://arenzo.app/who-its-for', label: 'Who it’s for' },
     { href: 'https://arenzo.app/switch', label: 'Switch' },
     { href: 'https://arenzo.app/pricing', label: 'Pricing' },
@@ -52,6 +53,8 @@ export const nav = {
   talk: { href: 'https://arenzo.app/early-access', label: 'Talk to us first' },
   footer: {
     Product: [
+      { href: 'https://arenzo.app/families', label: 'Train at home' },
+      { href: 'https://arenzo.app/get', label: 'Get the app' },
       { href: 'https://arenzo.app/product', label: 'Overview' },
       { href: 'https://arenzo.app/product/operations', label: 'Operations' },
       { href: 'https://arenzo.app/product/development', label: 'Development' },

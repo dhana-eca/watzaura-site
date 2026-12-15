@@ -18,7 +18,7 @@ interface Props {
 const { title, description, ogImage = site.ogImage, noindex = false, product = false, jsonLd = [] } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', site.url).href;
-const fullTitle = title === site.name ? `${site.name} — ${site.product.name}, the operating system for sports academies` : `${title} · ${site.name}`;
+const fullTitle = title === site.name ? `${site.name} — ${site.product.name}, for training at home and running an academy` : `${title} · ${site.name}`;
 const ogUrl = new URL(ogImage, site.url).href;
 
 const organization = {
