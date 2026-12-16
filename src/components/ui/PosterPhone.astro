@@ -1,0 +1,15 @@
+---
+/** A phone drawn the way the launch posters draw it, with a live app screen inside. One image to assistive tech. */
+import SpeedScreen from './SpeedScreen.astro';
+import LabScreen from './LabScreen.astro';
+interface Props { screen: 'speed' | 'lab'; class?: string }
+const { screen, class: className = '' } = Astro.props;
+const label = {
+  speed: 'The Speed Gun screen in the Arenzo app for an example player: a button to film in slow motion, and four readings between 77.4 and 84.6 km/h.',
+  lab: 'A Technique Lab result in the Arenzo app for an example player: batting rated Good, with a rating and a short note for the grip, trigger movement, head position, stride and bat face.',
+}[screen];
+---
+
+<div class:list={['poster-phone', className]} role="img" aria-label={label} data-live>
+  <div aria-hidden="true">{screen === 'speed' ? <SpeedScreen /> : <LabScreen />}</div>
+</div>

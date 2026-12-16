@@ -18,6 +18,25 @@
   --color-brass: #e0a45c;
   --color-brass-light: #f2c58c;
   --color-brass-dim: #b8813f;
+  /* Accents taken from the things players train on: the app's own gold, turf,
+     a clay pitch, a cricket ball, a hard court and a running track. The two
+     glows are the blue light on the launch posters. */
+  --color-gold: #f2b84b;
+  --color-glow: #3a5c9c;
+  --color-glow-2: #2e4a80;
+  --color-royal: #1b3972;
+  --color-royal-deep: #0e2148;
+  --color-royal-light: #3d66b5;
+  --color-turf: #17654a;
+  --color-turf-deep: #0a3628;
+  --color-turf-light: #a5e3c3;
+  --color-clay: #d8b483;
+  --color-cherry: #d23340;
+  --color-court: #2163b4;
+  --color-court-deep: #103a72;
+  --color-lime: #dcef58;
+  --color-track: #ab452b;
+  --color-track-deep: #66230f;
   --color-danger: #f0968a;
   --color-ok: #8fd3a8;
   --color-white: #ffffff;
@@ -353,3 +372,67 @@
 @keyframes a-draw { from { stroke-dashoffset: 400; } to { stroke-dashoffset: 0; } }
 @keyframes a-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes a-land { from { opacity: 0; transform: translateY(-10px) scale(0.92); } to { opacity: 1; transform: none; } }
+
+/* ---- Launch look: poster phones, the bowled ball, colour blocks ------------
+   Same contract as the tiles above: everything is complete at rest (so it
+   works with no JavaScript), .is-live replays it once, reduced motion gets the
+   finished picture. Only transform and opacity move, so nothing shifts. */
+
+/* The posters' light behind a hero or a section; the variants move and tint it. */
+.lit { position: relative; isolation: isolate; }
+.lit::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(46rem 30rem at var(--lx, 82%) var(--ly, 58%), color-mix(in oklab, var(--lit, var(--color-glow)) var(--la, 60%), transparent), transparent 70%),
+    radial-gradient(40rem 26rem at var(--lx2, 4%) var(--ly2, 6%), color-mix(in oklab, var(--lit2, var(--color-glow-2)) var(--la2, 50%), transparent), transparent 70%);
+}
+.lit-royal { --la: 42%; --la2: 34%; }
+.lit-turf { --lit: var(--color-turf); --la: 50%; --la2: 30%; --lx: 92%; --ly: 30%; --lx2: 8%; --ly2: 90%; }
+.lit-track { --lit: var(--color-track); --lit2: var(--color-royal); --la: 32%; --la2: 45%; --lx: 6%; --ly: 24%; --lx2: 92%; --ly2: 85%; }
+
+/* A phone as the posters draw it: a thin gold edge, the app inside. */
+.poster-phone {
+  border: 2px solid var(--color-brass);
+  border-radius: 2.1rem;
+  background: var(--color-ground);
+  box-shadow: 0 2.5rem 6rem -1rem rgb(0 0 0 / 0.75);
+  overflow: hidden;
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  color: var(--color-ink);
+}
+
+/* Colour block: one poster, rebuilt as page. */
+.panel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 2rem 4rem -2rem rgb(0 0 0 / 0.8);
+}
+.block-turf { background: radial-gradient(90% 60% at 90% 0%, color-mix(in oklab, var(--color-turf) 80%, var(--color-turf-light)), transparent 70%), linear-gradient(160deg, var(--color-turf), var(--color-turf-deep)); }
+.block-royal { background: radial-gradient(80% 55% at 75% 70%, var(--color-royal-light), transparent 72%), linear-gradient(160deg, var(--color-royal), var(--color-royal-deep)); }
+.poster-label { font-weight: 600; font-size: 0.8125rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-gold); }
+.chip { display: inline-flex; border-radius: 99px; padding: 0.35rem 0.75rem; font-size: 0.8125rem; line-height: 1.2; color: var(--color-ink); background: rgb(255 255 255 / 0.1); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-live .strobe { animation: strobe 260ms var(--ease-out-expo) both; animation-delay: calc(var(--i, 0) * var(--step, 75ms)); transform-box: fill-box; transform-origin: center; }
+  .is-live .a-rate { animation: a-pop 460ms var(--ease-out-expo) both; animation-delay: calc(350ms + var(--i, 0) * 170ms); }
+  .is-live .a-row { animation: a-row 600ms var(--ease-out-expo) both; animation-delay: calc(150ms + var(--i, 0) * 110ms); }
+  .land { animation: land 1100ms var(--ease-out-expo) both; animation-delay: calc(120ms + var(--i, 0) * 140ms); }
+
+  /* Scroll-linked, no script. Browsers without scroll timelines show it still.
+     Transform only, so text never loses contrast part-way through a reveal. */
+  @supports (animation-timeline: view()) {
+    .reveal { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+    .drift { animation: drift linear both; animation-timeline: scroll(root); animation-range: 0 50rem; }
+  }
+}
+@keyframes strobe { from { opacity: 0; transform: scale(1.9); } }
+@keyframes a-row { from { opacity: 0; transform: translateX(14px); } }
+@keyframes land { from { opacity: 0; transform: translateY(5rem) rotate(var(--from, 4deg)); } }
+@keyframes reveal { from { transform: translateY(1.5rem); } to { transform: none; } }
+@keyframes drift { to { transform: translateY(var(--drift, -2.5rem)); } }

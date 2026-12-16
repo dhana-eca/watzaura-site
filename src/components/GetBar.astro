@@ -1,0 +1,17 @@
+---
+/** The launch posters' amber bar: arenzo.app/get and, on a wide screen, the QR code that opens it on a phone. */
+import GetQr from './ui/GetQr.astro';
+---
+
+<section class="relative bg-brass text-ground" aria-label="Get the Arenzo app">
+  <div class="wrap flex flex-col gap-5 py-6 md:flex-row md:items-center md:justify-between md:gap-8 md:py-7">
+    <div class="flex items-center gap-6">
+      <GetQr class="hidden h-28 w-28 shrink-0 rounded-lg lg:block" />
+      <div>
+        <p class="text-[1.75rem] font-bold leading-none tracking-tight sm:text-[2.25rem]">arenzo.app/get</p>
+        <p class="mt-2 font-medium">Free to download. Optional in-app purchases.<span class="hidden lg:inline">{' '}Scan the code with your phone’s camera.</span></p>
+      </div>
+    </div>
+    <a href="https://arenzo.app/get" class="btn btn-lg self-start bg-ground text-ink hover:-translate-y-0.5 hover:bg-surface-2 focus-visible:outline-ground md:self-auto">Get the app</a>
+  </div>
+</section>

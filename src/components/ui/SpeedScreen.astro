@@ -1,0 +1,36 @@
+---
+/**
+ * The app's Speed Gun screen, rebuilt from the real capture on the launch
+ * posters. Example players and example readings. Decorative: PosterPhone
+ * carries the description.
+ */
+const rows: Array<{ kmh: string; date: string; note?: string; by: 'Coach' | 'Remove' }> = [
+  { kmh: '84.6', date: '1 Dec 2026', note: 'Off his full run-up', by: 'Coach' },
+  { kmh: '82.1', date: '1 Dec 2026', by: 'Remove' },
+  { kmh: '79.8', date: '24 Nov 2026', by: 'Remove' },
+  { kmh: '77.4', date: '17 Nov 2026', by: 'Coach' },
+];
+---
+
+<div class="px-3 pb-8 pt-5">
+  <p class="text-[0.875rem] font-bold">Speed Gun</p>
+  <div class="mt-4 flex gap-1.5">
+    <span class="rounded-[0.625rem] bg-gold px-3 py-2 font-semibold leading-none text-ground">Aarav Sharma</span>
+    <span class="rounded-[0.625rem] border border-line bg-surface px-3 py-2 font-semibold leading-none">Mia Sharma</span>
+  </div>
+  <div class="mt-3 rounded-[0.75rem] border border-line bg-surface p-3">
+    <p class="text-[0.625rem] font-bold uppercase tracking-[0.12em] text-brass-light">Time a ball</p>
+    <p class="mt-1 text-[0.625rem] leading-snug text-muted">Put the phone on a stand, high and to the side of the run-up (never in it), with both sets of stumps in view. Film one delivery in slow motion, then mark two frames.</p>
+    <span class="mt-2 block rounded-[0.625rem] bg-gold py-2.5 text-center font-semibold leading-none text-ground">Film in slow motion</span>
+  </div>
+  <div class="mt-3 rounded-[0.75rem] border border-line bg-surface p-3">
+    <p class="text-[0.625rem] font-bold uppercase tracking-[0.12em] text-brass-light">Speeds</p>
+    {rows.map((r, i) => (
+      <div class="a-row mt-2 grid grid-cols-[4.1rem_1fr_auto] items-center gap-1.5" style={`--i:${i}`}>
+        <span class="whitespace-nowrap font-semibold tabular-nums">{i === 0 ? <span data-count={r.kmh}>{r.kmh}</span> : r.kmh} km/h</span>
+        <span class="text-[0.5625rem] leading-tight">Delivery · 18 m pitch<br />{r.date}{r.note && <span class="block text-muted">{r.note}</span>}</span>
+        <span class:list={['px-1.5 text-[0.5625rem] font-semibold', r.by === 'Coach' ? 'rounded-full border border-brass-light py-px text-brass-light' : 'rounded-[0.5rem] border border-line py-1.5']}>{r.by}</span>
+      </div>
+    ))}
+  </div>
+</div>

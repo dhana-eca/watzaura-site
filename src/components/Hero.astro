@@ -18,7 +18,7 @@ const { eyebrow, heading, lede, ctas = [], layout = 'text', size = 't-hero', bac
 const hasVisual = layout !== 'text';
 ---
 
-<section class:list={['relative overflow-hidden border-b border-line', backdrop && 'textured']}>
+<section class:list={['lit lit-royal overflow-hidden border-b border-line', backdrop && 'textured']}>
   {backdrop && <HeroGrid />}
   <div class:list={['wrap relative grid gap-12 py-16 md:py-24', layout === 'split' && 'lg:grid-cols-12 lg:items-center lg:gap-10']}>
     <div class:list={[layout === 'split' ? 'lg:col-span-6' : 'max-w-4xl']}>
