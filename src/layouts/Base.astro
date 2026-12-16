@@ -2,6 +2,7 @@
 import '@/styles/global.css';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
+import Motion from '@/components/Motion.astro';
 import { site } from '@/lib/site';
 
 interface Props {
@@ -97,6 +98,7 @@ const schemas = [organization, ...(product ? [application] : []), ...jsonLd];
       <slot />
     </main>
     <Footer />
+    <Motion />
     {/* Metricool web analytics for the Watzaura brand (blogId 7703185). Cookieless:
         one pixel request per page view with the URL, window size and referrer.
         Disclosed in the privacy policy — remove it there if this goes. */}

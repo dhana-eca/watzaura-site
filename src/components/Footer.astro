@@ -22,7 +22,7 @@ const year = new Date().getFullYear();
         <h2 class="ui-label mb-3 font-sans! text-muted">{group}</h2>
         <ul class="grid gap-2">
           {links.map((l) => (
-            <li><a href={l.href} class="text-[0.9375rem] text-ink-2 transition-colors hover:text-brass-light">{l.label}</a></li>
+            <li><a href={l.href} class="text-[0.9375rem] text-ink-2 transition-colors hover:text-brass-light">{l.label.includes('@') ? <>{l.label.split('@')[0]}@<wbr />{l.label.split('@')[1]}</> : l.label}</a></li>
           ))}
         </ul>
       </nav>

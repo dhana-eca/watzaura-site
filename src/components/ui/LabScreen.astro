@@ -1,0 +1,45 @@
+---
+/**
+ * The app's Technique Lab result, rebuilt from the real capture on the launch
+ * posters. Example player. Decorative: PosterPhone carries the description.
+ */
+type Rating = 'Very good' | 'Good' | 'Average';
+const groups: Array<{ name: string; items: Array<{ t: string; r: Rating; why: string; i: number }> }> = [
+  { name: 'Set-up', items: [
+    { i: 0, t: 'Grip and stance', r: 'Good', why: 'Hands sit together on the handle and the stance is side-on and relaxed.' },
+    { i: 1, t: 'Trigger movement', r: 'Average', why: 'The back-and-across step is still moving as the ball is released.' },
+  ] },
+  { name: 'The shot', items: [
+    { i: 2, t: 'Head over the ball', r: 'Very good', why: 'Head stays still and over the front knee through contact.' },
+    { i: 3, t: 'Front-foot stride', r: 'Good', why: 'A long stride towards the pitch of the ball on the drive.' },
+    { i: 4, t: 'Full face of the bat', r: 'Good', why: 'The bat comes down straight and presents the full face.' },
+  ] },
+  { name: 'Finish', items: [
+    { i: 5, t: 'Balance at the finish', r: 'Average', why: 'Falls slightly to the off side after the shot.' },
+  ] },
+];
+---
+
+<div class="px-3 pb-8 pt-5">
+  <p class="text-[0.875rem] font-bold">Batting analysis</p>
+  <div class="mt-4 rounded-[0.75rem] border border-line bg-surface p-3">
+    <p class="text-[0.625rem] font-bold uppercase tracking-[0.12em] text-brass-light">Batting · U12</p>
+    <p class="mt-0.5 flex items-center gap-2"><span class="text-[1.125rem] font-bold leading-tight">Good</span><span class="rounded-full border border-muted px-2 py-px text-[0.5625rem] font-semibold text-muted">AI guidance</span></p>
+    <p class="mt-1 leading-snug">A balanced, side-on set-up and a straight bat on the front-foot drive. Finishing the trigger movement earlier will give Aarav more time.</p>
+    <p class="mt-1 text-[0.5625rem] text-muted">Judged for the U12 age group · From 3 shots in the clip</p>
+  </div>
+  {groups.map((g) => (
+    <div class="mt-3 rounded-[0.75rem] border border-line bg-surface p-3">
+      <p class="text-[0.625rem] font-bold uppercase tracking-[0.12em] text-brass-light">{g.name}</p>
+      {g.items.map((it) => (
+        <div class="mt-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-semibold">{it.t}</span>
+            <span class:list={['a-rate whitespace-nowrap rounded-full border px-2 py-px text-[0.5625rem] font-semibold', it.r === 'Average' ? 'border-muted text-muted' : 'border-brass-light text-brass-light']} style={`--i:${it.i}`}>{it.r}</span>
+          </div>
+          <p class="text-[0.5625rem] leading-snug text-muted">{it.why}</p>
+        </div>
+      ))}
+    </div>
+  ))}
+</div>
