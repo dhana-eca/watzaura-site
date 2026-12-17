@@ -19,6 +19,7 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm run build
+      - run: npm run check:headers
       # Local build is served uncompressed, so the performance gate is 90 here;
       # the live site (brotli) is held to 95 by lighthouse-live.yml.
       - name: Lighthouse (every page, mobile)

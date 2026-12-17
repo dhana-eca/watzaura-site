@@ -1,5 +1,6 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
 
 /**
  * All copy lives in src/content. Pages read structured copy from frontmatter
@@ -26,7 +27,7 @@ const section = z.object({
   items: z.array(item).optional(),
   cta: link.optional(),
   /** Free-form extra strings a specific section design needs. */
-  extra: z.record(z.string()).optional(),
+  extra: z.record(z.string(), z.string()).optional(),
 });
 
 const pages = defineCollection({
@@ -38,7 +39,7 @@ const pages = defineCollection({
     heading: z.string(),
     lede: z.string().optional(),
     ctas: z.array(link).optional(),
-    sections: z.record(section).default({}),
+    sections: z.record(z.string(), section).default({}),
     faq: z.array(z.object({ q: z.string(), a: z.string() })).optional(),
   }),
 });
