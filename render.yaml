@@ -1,5 +1,6 @@
 # Render Blueprint for www.watzaura.com — one small Node web service (static
-# pages + the /api/waitlist endpoint) and a Postgres database for the waitlist.
+# pages + the weekly waitlist digest) and the Postgres database for the waitlist,
+# which arenzo.app's form writes to.
 # Secrets marked sync: false are entered in the Render dashboard, not here.
 #
 # Custom domains are NOT in this Blueprint: Render fixes the redirect direction

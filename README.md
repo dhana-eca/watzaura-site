@@ -2,7 +2,7 @@
 
 The site is served at **https://www.watzaura.com**; the apex `watzaura.com` 301s to it at Render's edge.
 
-Corporate and product site for **Watzaura Infotech Pty Limited** and its product **Arenzo**. Astro 5, Tailwind 4, MDX. Every page is static HTML; one server route (`/api/waitlist`) takes early-access requests, plus `/early-access` is server-rendered so a no-JavaScript submission can come back with its error message.
+Corporate and product site for **Watzaura Infotech Pty Limited** and its product **Arenzo**. Astro 7, Tailwind 4, MDX. Every page is static HTML. Two server routes: redirects to arenzo.app for the product pages that moved there (`src/pages/[...path].ts`), and the weekly waitlist digest (`/api/waitlist/digest`).
 
 ## Run and build
 
@@ -12,10 +12,11 @@ npm run dev        # http://localhost:4321 — live reload
 npm run build      # dist/ (client + server)
 npm start          # serve the build the way Render does (PORT, HOST from env)
 npm run check      # astro check — types and templates
+npm run check:headers # every response carries the security headers (build first)
 npm run lighthouse # Lighthouse on every page, writes lighthouse/summary.md
 ```
 
-Node 22+. No global tools needed.
+Node 22.23.4 or newer (Astro 7 needs it). No global tools needed.
 
 ## Where the copy lives
 
@@ -42,15 +43,7 @@ Layout and design live in `src/components/` and `src/styles/global.css`. The pal
 
 ## The waitlist
 
-`POST /api/waitlist` stores `email, organisation, role, country, notes, ip, user_agent, created_at` in Postgres (`waitlist_signups`) and sends two emails through Resend: a confirmation to the requester, and a notification to `WAITLIST_NOTIFY`. Code: `src/lib/waitlist/index.ts`, `src/pages/api/waitlist.ts`, form in `src/components/WaitlistForm.astro`.
-
-Protections: server-side validation, a honeypot field (`website`), per-IP (5 / 10 min) and per-email (2 / day) rate limits, same-site origin check (Astro's CSRF check plus our own), duplicate emails absorbed without a second confirmation.
-
-Honesty rules, enforced in code:
-
-- Not configured (no database or no Resend key) → **503** and the form says the list is not open yet and gives the email address. It never fakes success.
-- Stored but the confirmation email failed → the row is kept and the form says so ("a person will still reply"), not "your request was lost".
-- Works without JavaScript: plain POST, 303 back to `/early-access/thanks` or to `/early-access?error=…`.
+The early-access form is on https://arenzo.app/early-access and its code is in `dhana-eca/arenzo-site`. This site no longer takes submissions; its own copy of the endpoint was removed in December 2026. What is left here is the database (declared in `render.yaml`, shared with arenzo.app), the table definition, and the weekly digest.
 
 Environment (see `.env.example`):
 
@@ -61,13 +54,13 @@ WAITLIST_FROM     e.g. "Watzaura <hello@watzaura.com>" (must be on the verified 
 WAITLIST_NOTIFY   where new requests are announced, e.g. hello@watzaura.com
 ```
 
-`npm run db:migrate` creates the table (idempotent; `scripts/schema.sql`). `scripts/waitlist-e2e.mjs` runs the whole flow against a real Postgres and checks every branch — run it with `DATABASE_URL` pointing at a scratch database; it drops and recreates the table.
+`npm run db:migrate` creates the table (idempotent; `scripts/schema.sql`).
 
 To read the list: `select email, organisation, role, country, notes, created_at from waitlist_signups order by created_at desc;`
 
 ## Deployment
 
-The build is `dist/client` (static files) plus `dist/server/entry.mjs` (a Node server that serves them and runs the two dynamic routes). Any host that runs Node works.
+The build is `dist/client` (static files) plus `dist/server/entry.mjs` (a Node server that serves them and runs the two dynamic routes). `npm start` runs it through `scripts/start.mjs`, which adds the security headers to every response: pages are served before Astro's middleware would run, so they cannot be set there. Any host that runs Node works.
 
 **Render (recommended — Watzaura already runs the application there).** `render.yaml` is a Blueprint: one starter web service and one free Postgres. In the Render dashboard: New → Blueprint → point at this repo. Then set `RESEND_API_KEY` (marked `sync: false`) and add the custom domain. **Add `www.watzaura.com` first**: Render then adds the apex itself and redirects it to www. The direction is fixed when the domain is created and there is no API or UI to change it later — to flip it you must delete both domains and re-add, starting with the one you want to be canonical. The build command runs `db:migrate`, so the table exists before the first request. Redeploys are automatic on push to `main`.
 

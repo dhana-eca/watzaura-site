@@ -19,9 +19,10 @@ const handler: APIRoute = async ({ url }) => {
     return Response.redirect(`https://arenzo.app${path}${url.search}`, 301);
   }
   // rewrite('/404') cannot reach a prerendered page from here, so serve the
-  // built 404.html with a 404 status.
-  const page = await fetch(new URL('/404.html', url));
-  return new Response(page.ok ? await page.text() : 'Not found', {
+  // built 404.html with a 404 status. This server is asked for
+  // it directly, not through the public address.
+  const page = await fetch(`http://localhost:${process.env.PORT ?? 4321}/404.html`).catch(() => null);
+  return new Response(page?.ok ? await page.text() : 'Not found', {
     status: 404,
     headers: { 'content-type': 'text/html; charset=utf-8' },
   });
